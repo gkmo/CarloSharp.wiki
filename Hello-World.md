@@ -13,6 +13,9 @@ In an empty folder:
 ```html
 <!DOCTYPE html>
 <html>
+    <head>
+        <title>Carlo# - Hello World</title>
+    </head>
     <body>
         Hello World!
     </body>
