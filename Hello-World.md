@@ -39,7 +39,7 @@ In an empty folder:
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="CarloSharp" Version="1.0.1" />
+    <PackageReference Include="CarloSharp" Version="1.0.4" />
   </ItemGroup>
 
 </Project>
@@ -48,31 +48,33 @@ In an empty folder:
 ## Modify the Program.cs to start Carlo#
 
 ```cs
+using CarloSharp.Samples.Angular.Controllers;
 using System;
 using System.Threading;
-using System.Threading.Tasks;
-using CarloSharp;
 
-namespace helloworld
+namespace CarloSharp.Samples.Angular
 {
-    class Program
+    public class Program
     {
         private static ManualResetEvent _exitEvent = new ManualResetEvent(false);
-        
-        static void Main(string[] args)
+
+        public static void Main(string[] args)
         {
-            RunAsync().Wait();
-        }
+            var app = Carlo.Launch(new Options()
+            {
+                Title = "Carlo# - Angular",
+                Width = 1024,
+                Height = 600,
+                Channel = new string[] { "stable" }
+            });
 
-        private static async Task RunAsync()
-        {
-            var app = await Carlo.LaunchAsync(new Options());
+            var controller = new WeatherForecastController(app.MainWindow);
 
-            app.ServeFolder("./wwwroot");
+            app.ServeFolder("./wwwroot/dist");
 
-            await app.LoadAsync("index.html");
+            app.Load("index.html");
 
-            app.OnExit += OnAppExit;
+            app.Exit += OnAppExit;
 
             _exitEvent.WaitOne();
         }
