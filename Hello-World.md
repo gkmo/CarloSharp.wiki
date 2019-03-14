@@ -48,29 +48,20 @@ In an empty folder:
 ## Modify the Program.cs to start Carlo#
 
 ```cs
-using CarloSharp.Samples.Angular.Controllers;
 using System;
 using System.Threading;
 
-namespace CarloSharp.Samples.Angular
+namespace CarloSharp.Samples.HelloWorld
 {
-    public class Program
+    class Program
     {
         private static ManualResetEvent _exitEvent = new ManualResetEvent(false);
-
-        public static void Main(string[] args)
+        
+        static void Main(string[] args)
         {
-            var app = Carlo.Launch(new Options()
-            {
-                Title = "Carlo# - Angular",
-                Width = 1024,
-                Height = 600,
-                Channel = new string[] { "stable" }
-            });
+            var app = Carlo.Launch(new Options());
 
-            var controller = new WeatherForecastController(app.MainWindow);
-
-            app.ServeFolder("./wwwroot/dist");
+            app.ServeFolder("./wwwroot");
 
             app.Load("index.html");
 
